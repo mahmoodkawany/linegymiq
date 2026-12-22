@@ -1,0 +1,23 @@
+export type Role = "owner" | "manager" | "content" | "sales";
+export type OrderStatus = "new" | "prep" | "ship" | "done" | "cancel";
+export type Spec = { k?: string; v?: string };
+export type Product = { id: string; slug: string; name: string; description: string; category_id: string | null; brand_id: string | null; price: number; sale_price: number | null; qty: number; sku: string | null; specs: Spec[]; images: string[]; featured: boolean; active: boolean; sample: boolean; created_at: string };
+export type StoreProduct = Product & { category_name: string | null; brand_name: string | null; now_price: number; off: number; offer_title: string | null; offer_ends: string | null };
+export type Category = { id: string; name: string; description: string; image: string; sort: number; active: boolean };
+export type Brand = { id: string; name: string; image: string; sort: number; active: boolean };
+export type Banner = { id: string; title: string; description: string; image: string; button: string; link: string; sort: number; active: boolean };
+export type Offer = { id: string; title: string; description: string; percent: number; starts_on: string | null; ends_on: string | null; active: boolean; offer_products: { product_id: string }[] };
+export type Item = { title?: string; text?: string; image?: string };
+export type SectionType = "hero" | "titleimg" | "imgtext" | "promo" | "banners" | "offers" | "products" | "categories" | "gallery" | "text" | "cards" | "features" | "cta" | "contact";
+export type Section = { id: string; type: SectionType; on?: boolean; tone?: string; title?: string; text?: string; image?: string; side?: string; b1?: string; l1?: string; b2?: string; l2?: string; mode?: string; cat?: string; ids?: string[]; limit?: number; images?: string[]; items?: Item[] };
+export type Page = { id: string; slug: string; title: string; published: boolean; sections: Section[]; in_menu: boolean; in_footer: boolean; seo_title: string; seo_desc: string };
+export type PageLink = Pick<Page, "slug" | "title" | "in_menu" | "in_footer">;
+export type MenuItem = { label?: string; link?: string };
+export type Settings = { name: string; nameAr: string; logo: string; about: string; phone: string; whatsapp: string; email: string; address: string; mapUrl: string; instagram: string; facebook: string; tiktok: string; youtube: string; telegram: string; currency: string; digits: string; perPage: number; lowStock: number; showHomeWa: boolean; seoTitle: string; seoDesc: string };
+export type OrderItem = { id: number; product_id: string | null; name: string; sku: string; price: number; qty: number };
+export type Order = { id: string; no: string; phone: string; name: string; city: string; address: string; note: string; total: number; status: OrderStatus; source: string; stocked: boolean; created_at: string; order_items: OrderItem[] };
+export type Customer = { phone: string; name: string; city: string; note: string; created_at: string };
+export type Message = { id: string; name: string; phone: string; email: string; subject: string; body: string; read: boolean; created_at: string };
+export type Profile = { id: string; email: string; name: string; role: Role | null; created_at: string };
+/** كل ما تحتاجه أقسام الصفحات لترسم نفسها، في الموقع وفي معاينة المحرر */
+export type StoreCtx = { settings: Settings; categories: Category[]; banners: Banner[]; offers: Offer[]; products: StoreProduct[] };

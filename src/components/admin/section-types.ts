@@ -1,0 +1,21 @@
+import type { SectionType } from "@/lib/types";
+import type { Def, Obj } from "./fields";
+const tone: Def = { k: "tone", t: "sel", l: "لون الخلفية", o: [["white", "أبيض"], ["mist", "رمادي فاتح"], ["dark", "فحمي"], ["orange", "برتقالي"]] }, ttl: Def = { k: "title", l: "العنوان" }, txt: Def = { k: "text", t: "area", l: "النص" }, im: Def = { k: "image", t: "img", l: "الصورة" }, bt: Def[] = [{ k: "b1", l: "نص الزر" }, { k: "l1", t: "link", l: "رابط الزر" }];
+type T = { name: string; icon: string; defs: (cats: [string, string][]) => Def[]; init: Obj; hint?: string };
+/* لإضافة نوع قسم جديد: عرّفه هنا، وأضف رسمه في components/store/sections.tsx */
+export const SECTION_TYPES: Record<SectionType, T> = {
+  hero: { name: "واجهة رئيسية", icon: "image", defs: () => [ttl, txt, im, { k: "b1", l: "نص الزر الأول" }, { k: "l1", t: "link", l: "رابط الزر الأول" }, { k: "b2", l: "نص الزر الثاني" }, { k: "l2", t: "link", l: "رابط الزر الثاني" }], init: { title: "عنوان رئيسي", image: "/img/hero.jpg" } },
+  titleimg: { name: "عنوان وصورة", icon: "image", defs: () => [ttl, txt, im], init: { title: "عنوان الصفحة", image: "/img/about.jpg" } },
+  imgtext: { name: "صورة ونص", icon: "file", defs: () => [ttl, { ...txt, rows: 7 }, im, { k: "side", t: "sel", l: "مكان الصورة", o: [["right", "يمين النص"], ["left", "يسار النص"]] }, tone, ...bt], init: { title: "عنوان القسم", text: "اكتب النص هنا.", image: "/img/free.jpg", side: "right", tone: "white" } },
+  promo: { name: "بانر إعلاني", icon: "flag", defs: () => [ttl, txt, im, ...bt], init: { title: "عنوان الإعلان", image: "/img/offer.jpg", b1: "تسوق الآن", l1: "/products" } },
+  banners: { name: "البنرات", icon: "flag", defs: () => [], init: {}, hint: "يعرض البنرات المفعّلة من قسم «البنرات»، ويختفي إن لم يوجد بنر." },
+  offers: { name: "العروض السارية", icon: "percent", defs: () => [ttl, txt, tone], init: { title: "عروض خاصة", tone: "orange" }, hint: "يعرض العروض السارية من قسم «العروض»، ويختفي إن لم يوجد عرض." },
+  products: { name: "قسم منتجات", icon: "box", defs: c => [ttl, txt, { k: "mode", t: "sel", l: "المنتجات المعروضة", o: [["featured", "المميزة"], ["latest", "الأحدث"], ["offers", "المخفّضة"], ["cat", "من فئة محددة"], ["manual", "اختيار يدوي"]] }, { k: "limit", t: "num", l: "أقصى عدد", min: 1, max: 24 }, { k: "cat", t: "sel", l: "الفئة (عند اختيار فئة محددة)", o: [["", "اختر"], ...c] }, tone, { k: "ids", t: "prods", l: "المنتجات (عند الاختيار اليدوي)" }], init: { title: "منتجات مختارة", mode: "latest", limit: 4, tone: "white" }, hint: "يختفي القسم عن الزوار إن لم توجد منتجات مطابقة." },
+  categories: { name: "قسم فئات", icon: "grid", defs: () => [ttl, txt, { k: "limit", t: "num", l: "أقصى عدد", min: 1, max: 30 }, tone], init: { title: "تصفّح الفئات", limit: 9, tone: "white" } },
+  gallery: { name: "معرض صور", icon: "image", defs: () => [ttl, tone, { k: "images", t: "imgs", l: "الصور", max: 24 }], init: { title: "معرض الصور", images: ["/img/run.jpg", "/img/body.jpg", "/img/mass.jpg"], tone: "white" } },
+  text: { name: "نص تعريفي", icon: "file", defs: () => [ttl, { ...txt, rows: 10, h: "اترك سطراً فارغاً لبدء فقرة جديدة." }, tone], init: { title: "عنوان", text: "اكتب النص هنا.", tone: "white" } },
+  cards: { name: "بطاقات", icon: "grid", defs: () => [ttl, txt, tone, { k: "items", t: "rows", l: "البطاقات", add: "إضافة بطاقة", f: [{ k: "title", l: "العنوان" }, { k: "text", t: "area", l: "النص", rows: 2 }, { k: "image", t: "img", l: "الصورة" }] }], init: { title: "بطاقات", items: [{ title: "بطاقة أولى", text: "وصف قصير" }, { title: "بطاقة ثانية", text: "وصف قصير" }], tone: "mist" } },
+  features: { name: "مميزات", icon: "star", defs: () => [ttl, im, tone, { k: "items", t: "rows", l: "المميزات", add: "إضافة ميزة", f: [{ k: "title", l: "العنوان" }, { k: "text", l: "الوصف" }] }], init: { title: "لماذا نحن؟", items: [{ title: "ميزة", text: "وصف الميزة" }], tone: "dark", image: "" } },
+  cta: { name: "دعوة لاتخاذ إجراء", icon: "check", defs: () => [ttl, txt, im, tone, ...bt], init: { title: "جاهز تبدأ؟", b1: "تواصل معنا", l1: "/contact", tone: "orange", image: "" } },
+  contact: { name: "قسم تواصل", icon: "phone", defs: () => [ttl, txt, tone], init: { title: "تواصل معنا", text: "اكتب لنا وسنعود إليك.", tone: "white" } }
+};

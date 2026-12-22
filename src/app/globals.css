@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@fontsource/tajawal/700.css";
+@import "@fontsource/tajawal/800.css";
+@import "@fontsource/tajawal/900.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "../styles/store.css" layer(components);
+@import "../styles/admin.css" layer(components);
+
+@theme {
+  --color-ink: #141416; --color-coal: #1c1d20; --color-graphite: #2b2d31; --color-muted: #5d6067; --color-line: #dcdcda;
+  --color-mist: #f1f1ef; --color-paper: #ffffff; --color-brand: #ff5316; --color-whatsapp: #0f7a43; --color-danger: #b3261e;
+  --font-display: Tajawal, "Segoe UI", Tahoma, sans-serif; --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
